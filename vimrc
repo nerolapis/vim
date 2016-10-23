@@ -142,7 +142,7 @@ let NERDTreeChDirMode=2
 let g:startify_session_dir = '~/.vim/sessions'
 let g:startify_list_order = ['bookmarks', 'files', 'dir', 'sessions']
 let g:startify_bookmarks = [ {'v': '~/.vim/vimrc'} ]
-let g:startify_files_number = 5
+let g:startify_files_number = 15
 let g:startify_change_to_dir = 1 " When opening a file or bookmark, change to its directory.
 let g:startify_custom_header = map(split(system('fortune | cowsay'), '\n'), '"   ". v:val') + ['','']
 

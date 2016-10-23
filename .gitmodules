@@ -34,3 +34,6 @@
 [submodule "bundle/hexHighlight.vim"]
 	path = bundle/hexHighlight.vim
 	url = https://github.com/vim-scripts/hexHighlight.vim
+[submodule "bundle/supertab"]
+	path = bundle/supertab
+	url = git@github.com:ervandew/supertab.git
