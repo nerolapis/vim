@@ -37,3 +37,6 @@
 [submodule "bundle/supertab"]
 	path = bundle/supertab
 	url = git@github.com:ervandew/supertab.git
+[submodule "bundle/bundle/gundo.vim"]
+	path = bundle/bundle/gundo.vim
+	url = git@github.com:sjl/gundo.vim.git
