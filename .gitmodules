@@ -34,9 +34,9 @@
 [submodule "bundle/hexHighlight.vim"]
 	path = bundle/hexHighlight.vim
 	url = https://github.com/vim-scripts/hexHighlight.vim
-[submodule "bundle/supertab"]
-	path = bundle/supertab
-	url = git@github.com:ervandew/supertab.git
-[submodule "bundle/bundle/gundo.vim"]
-	path = bundle/bundle/gundo.vim
-	url = git@github.com:sjl/gundo.vim.git
+[submodule "bundle/vim-mucomplete"]
+	path = bundle/vim-mucomplete
+	url = https://github.com/lifepillar/vim-mucomplete.git
+[submodule "bundle/typescript-vim"]
+	path = bundle/typescript-vim
+	url = https://github.com/leafgarland/typescript-vim.git

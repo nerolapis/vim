@@ -31,7 +31,7 @@ set backspace=2                 " allow backspacing over everything in insert mo
 set autoindent                  " always set autoindenting on
 set textwidth=0                 " Don't wrap words by default
 set cursorline                  " I Want to see where i'm!!
-set wildmenu                    " Set enhanced comand menu' completion
+" set wildmenu                    " Set enhanced comand menu' completion
 set history=1000                " Vim now will remember 1000 commands
 set undolevels=1000             " use many levels of undo
 set undodir=~/.vim/undodir
@@ -63,11 +63,6 @@ set showmatch                   " Highlight the matches of the last search
 set ignorecase                  " Ignore case-sensitive
 set smartcase                   " If there is an uppercase the search become case-sensitive
 set gdefault                    " Replaces globally without 'g'
-
-" remapping the tab to % because more easier to type
-nnoremap <leader><space> :noh<cr>
-nnoremap <tab> %
-vnoremap <tab> %
 
 set foldmethod=indent " Make folding indent sensitive
 set foldlevel=10000 " Don't autofold anything (but I can still fold manually)
@@ -226,7 +221,17 @@ let g:session_autoload = 'no'
 
 " Code completion using omnifunc
 " https://github.com/Valloric/YouCompleteMe
-set omnifunc=syntaxcomplete#Complete
+" set omnifunc=syntaxcomplete#Complete
+
+" Trying MuComplete
+set completeopt+=menuone
+set completeopt+=noselect
+set completeopt+=noinsert
+set shortmess+=c   " Shut off completion messages
+let g:mucomplete#enable_auto_at_startup = 1
+
+" Avoid SQLComplete binding that annoyingly override <C-C>
+let g:omni_sql_no_default_maps = 1
 
 " ******************************************************************************
 " Functions
@@ -243,8 +248,9 @@ set omnifunc=syntaxcomplete#Complete
 " mapping - to search〯
 nmap - /
 
-" removing search highlight with ,n
-nmap <silent> <leader>n :silent :nohlsearch<CR>
+" toggling search highlight with ,n
+" https://stackoverflow.com/a/26504944
+:nnoremap <silent><expr> <Leader>n (&hls && v:hlsearch ? ':nohls' : ':set hls')."\n"
 
 " showing trailing white space
 nmap <silent> <leader>s :set nolist!<CR>
@@ -311,4 +317,7 @@ nnoremap k gk
 " Use | and _ to split windows (while preserving original behaviour of [count]bar and [count]_).
 nnoremap <expr><silent> <Bar> v:count == 0 ? "<C-W>v<C-W><Right>" : ":<C-U>normal! 0".v:count."<Bar><CR>"
 nnoremap <expr><silent> _     v:count == 0 ? "<C-W>s<C-W><Down>"  : ":<C-U>normal! ".v:count."_<CR>"
+
+" SuperTab
+" let g:SuperTabDefaultCompletionType = "context"
 
